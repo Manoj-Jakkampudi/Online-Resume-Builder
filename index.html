@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Online Resume Builder</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        form { max-width: 600px; margin: auto; }
+        label { display: block; margin-top: 10px; }
+        input, textarea { width: 100%; padding: 8px; margin-top: 5px; }
+        button { margin-top: 20px; padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+    <h1>Build Your Resume</h1>
+    <form th:action="@{/create}" method="post" th:object="${resume}">
+        <label for="name">Name:</label>
+        <input type="text" id="name" th:field="*{name}" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" th:field="*{email}" required>
+
+        <label for="phone">Phone:</label>
+        <input type="tel" id="phone" th:field="*{phone}" required>
+
+        <label for="summary">Summary:</label>
+        <textarea id="summary" th:field="*{summary}" rows="4" required></textarea>
+
+        <label for="skillsString">Skills (comma-separated):</label>
+        <input type="text" id="skillsString" th:field="*{skillsString}" placeholder="e.g., Java, Spring, HTML">
+
+        <!-- For simplicity, we'll handle experience and education as text inputs; in a real app, use dynamic forms -->
+        <label for="experienceString">Experience (JSON array string):</label>
+        <textarea id="experienceString" th:field="*{experienceString}" rows="4" placeholder='{"jobTitle":"Developer","company":"ABC","duration":"2020-2023","description":"Developed apps"}'></textarea>
+
+        <label for="educationString">Education (JSON array string):</label>
+        <textarea id="educationString" th:field="*{educationString}" rows="4" placeholder='{"degree":"BSc CS","institution":"XYZ University","year":"2020"}'></textarea>
+
+        <button type="submit">Create Resume</button>
+    </form>
+    <p><a href="/load">Load Existing Resume</a></p>
+</body>
+</html>
